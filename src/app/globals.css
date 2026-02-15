@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/* ===== Cyberpunk Theme ===== */
+:root {
+  --bg-primary: #2b2d33;
+  --bg-card: rgba(15, 15, 35, 0.7);
+  --border-glow: rgba(0, 240, 255, 0.15);
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff00ff;
+  --neon-purple: #b44aff;
+  --text-primary: #e4e4f0;
+  --text-muted: #6b6b8d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2b2d33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e3f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neonPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes glitch1 {
+
+  0%,
+  100% {
+    clip-path: inset(0 0 95% 0);
+    transform: translate(0);
+  }
+
+  20% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(-3px);
+  }
+
+  40% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(3px);
+  }
+
+  60% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-2px);
+  }
+
+  80% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(1px);
+  }
+}
+
+@keyframes borderGlow {
+
+  0%,
+  100% {
+    border-color: rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+  }
+
+  50% {
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.1), 0 0 50px rgba(0, 240, 255, 0.03);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.15s;
+  opacity: 0;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.animate-delay-3 {
+  animation-delay: 0.45s;
+  opacity: 0;
+}
+
+/* Glass Card - Cyberpunk */
+.cyber-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: borderGlow 4s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  opacity: 0.5;
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.08), inset 0 0 30px rgba(0, 240, 255, 0.02);
+  transform: translateY(-2px);
+}
+
+/* Neon Button */
+.btn-neon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #6366f1, var(--neon-magenta), var(--neon-cyan));
+  background-size: 300% 300%;
+  animation: gradientShift 5s ease infinite;
+  color: white;
+  border: none;
+  padding: 18px 36px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), 0 0 40px rgba(255, 0, 255, 0.1);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-neon:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.35), 0 0 70px rgba(255, 0, 255, 0.15);
+}
+
+.btn-neon:hover::after {
+  opacity: 1;
+}
+
+.btn-neon:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-neon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  animation: none;
+  background: #1e1e3f;
+}
+
+/* Grid Background */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Upload Zone */
+.cyber-upload {
+  border: 2px dashed rgba(0, 240, 255, 0.2);
+  border-radius: 14px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(0, 240, 255, 0.02);
+}
+
+.cyber-upload:hover,
+.cyber-upload.drag-over {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.08);
+}
+
+/* ===== Responsive ===== */
+
+/* Tablet (<= 768px) */
+@media (max-width: 768px) {
+  .responsive-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .responsive-main {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-top: 90px !important;
+  }
+
+  .scene-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .responsive-nav {
+    padding: 0 16px !important;
+  }
+}
+
+/* Phone (<= 480px) */
+@media (max-width: 480px) {
+  .scene-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .responsive-main {
+    padding-top: 80px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .responsive-hero {
+    margin-bottom: 32px !important;
+  }
+
+  .cyber-card {
+    padding: 16px !important;
+  }
+}
+
+/* ===== Animations ===== */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
